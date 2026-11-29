@@ -7,7 +7,7 @@ If you want, you can then send that report to Capital Compute's engineers for a 
 ## What it promises
 
 - **Your code never leaves your machine.** Only the report can be sent, and it contains no source code and no secret values.
-- **Nothing is sent without your yes.** You read the report first.
+- **Nothing is sent without your yes.** You read the report first, and if you want a quote it goes from your own mail client, so you see exactly what is shared.
 - **The report is yours** either way, saved as `HANDOFF.md`.
 
 ## Install
