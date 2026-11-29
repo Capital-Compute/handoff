@@ -1,0 +1,38 @@
+# Capital Compute Handoff
+
+Built an app with AI and not sure it is ready for real users? Run one command and get an honest production-readiness report: what is built, what is risky, and what it would take to ship it safely.
+
+If you want, you can then send that report to Capital Compute's engineers for a fixed quote. That part is optional.
+
+## What it promises
+
+- **Your code never leaves your machine.** Only the report can be sent, and it contains no source code and no secret values.
+- **Nothing is sent without your yes.** You read the report first.
+- **The report is yours** either way, saved as `HANDOFF.md`.
+
+## Install
+
+### Claude Code
+
+```
+/plugin marketplace add Capital-Compute/handoff
+/plugin install capital-compute-handoff@capital-compute
+```
+
+Then, in your project: `/handoff`
+
+### Cursor
+
+Copy the four folders inside [`skills/`](skills/) into `.cursor/skills/` in your project, then ask the agent to "run the handoff skill".
+
+## What it measures against
+
+The report is not a generic checklist. It applies the three standards our engineers use when they assess a codebase they did not write, and each is a skill you can also run on its own:
+
+| Skill | Covers |
+|---|---|
+| [`evaluate-frontend`](skills/evaluate-frontend/) | structure, state and data fetching, lifecycle states, routing, styling, accessibility, i18n, security, testing |
+| [`evaluate-backend`](skills/evaluate-backend/) | ownership and layering, boundary validation, identity and authorization, multi-tenancy, data and migrations, events, testing |
+| [`evaluate-aws`](skills/evaluate-aws/) | stack structure, IAM, secrets, edge security, messaging, data protection, recovery, observability, cost, CI/CD |
+
+`/handoff` picks the ones that fit your stack and turns their findings into one plain-language report.

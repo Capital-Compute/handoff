@@ -1,0 +1,11 @@
+{
+  "name": "capital-compute",
+  "owner": { "name": "Capital Compute", "url": "https://www.capitalcompute.com" },
+  "plugins": [
+    {
+      "name": "capital-compute-handoff",
+      "source": "./",
+      "description": "Production-readiness report for an AI-built app, with an optional handoff to Capital Compute's engineers."
+    }
+  ]
+}

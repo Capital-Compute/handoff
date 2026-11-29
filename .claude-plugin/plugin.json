@@ -1,0 +1,9 @@
+{
+  "name": "capital-compute-handoff",
+  "version": "0.1.0",
+  "description": "Get a production-readiness report on an app you built with AI, and optionally hand it to Capital Compute's engineers for a fixed quote.",
+  "author": { "name": "Capital Compute", "url": "https://www.capitalcompute.com" },
+  "homepage": "https://www.capitalcompute.com",
+  "license": "MIT",
+  "keywords": ["handoff", "production-readiness", "audit", "vibe-coding"]
+}
