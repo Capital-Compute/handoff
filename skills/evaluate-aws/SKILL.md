@@ -32,11 +32,15 @@ findings against the rules in [checklist.md](checklist.md).
    URL).
 5. Read the CI workflows: triggers, path filters, permissions, credential method,
    environments, concurrency and promotion chain.
-6. Grep for each section's red flags. Confirm every hit by reading the code.
-7. Optional, read-only, non-production only: confirm behaviour with a cheap probe. For
+6. Trace a representative release from its CI workflow to environment selection and
+   infrastructure definitions. Follow references to shared policies or provider
+   defaults before judging a resource. If generated templates or live settings are
+   unavailable, report the affected checks as unverified.
+7. Search for the checklist's red flags and confirm matches in context.
+8. Optional, read-only, non-production only: confirm behaviour with a cheap probe. For
    example, an anonymous `curl` of a static asset, a response-header check, or
    `aws cloudformation describe-stacks`. Prefer one probe to a long theory.
-8. Score each section and write the report.
+9. Score each section and write the report.
 
 ## Safety
 

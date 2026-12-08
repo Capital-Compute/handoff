@@ -6,7 +6,7 @@ If you want, you can then send that report to Capital Compute's engineers for a 
 
 ## What it promises
 
-- **Your code never leaves your machine.** Only the report can be sent, and it contains no source code and no secret values.
+- **Handoff reviews your local checkout.** It doesn't upload the repository to Capital Compute. The report contains no source excerpts or secret values.
 - **Nothing is sent without your yes.** You read the report first, and if you want a quote it goes from your own mail client, so you see exactly what is shared.
 - **The report is yours** either way, saved as `HANDOFF.md`.
 
@@ -19,7 +19,7 @@ If you want, you can then send that report to Capital Compute's engineers for a 
 /plugin install capital-compute-handoff@capital-compute
 ```
 
-Then, in your project: `/handoff`
+Then, in your project, run `/capital-compute-handoff:handoff`.
 
 ### Cursor
 
@@ -35,4 +35,4 @@ The report is not a generic checklist. It applies the three standards our engine
 | [`evaluate-backend`](skills/evaluate-backend/) | ownership and layering, boundary validation, identity and authorization, multi-tenancy, data and migrations, events, testing |
 | [`evaluate-aws`](skills/evaluate-aws/) | stack structure, IAM, secrets, edge security, messaging, data protection, recovery, observability, cost, CI/CD |
 
-`/handoff` picks the ones that fit your stack and turns their findings into one plain-language report.
+Handoff applies a baseline review to each repository and uses the specialist checks that fit its stack. `HANDOFF.md` shows the review scope, prioritized findings with file and line references, suggested fixes, and how to verify them. The default review reads source and configuration. If you request runtime checks, the report records what ran and what could not be verified.
