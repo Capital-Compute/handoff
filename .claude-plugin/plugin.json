@@ -1,6 +1,8 @@
 {
   "name": "capital-compute-handoff",
-  "version": "0.1.1",
+  "displayName": "Handoff",
+  "version": "0.1.2",
+  "icon": ".claude-plugin/icon.png",
   "description": "Get a production-readiness report on an app you built with AI, and optionally hand it to Capital Compute's engineers for a fixed quote.",
   "author": {
     "name": "Capital Compute",
