@@ -1,0 +1,6 @@
+{
+  "name": "capital-compute-handoff",
+  "version": "0.1.1",
+  "description": "Audit existing repositories and create evidence-backed production-readiness reports.",
+  "skills": "./skills/"
+}

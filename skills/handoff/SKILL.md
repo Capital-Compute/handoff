@@ -28,6 +28,8 @@ The report is useful on its own, and sending it is optional. Nothing is sent wit
 
 If `HANDOFF.md` already exists in the repository root, confirm before replacing it. If the user declines, offer to write to a path they choose.
 
+If the user supplies a previous Handoff report for comparison, read it before evaluating the current checkout and keep it intact. Write the new report to a different path. If the user did not choose a path, use `HANDOFF-current.md`, checking for an existing file before writing.
+
 Inventory the repository from its root. Read the README, manifests and workspace definitions, entry points, test configuration, and deployment or packaging files. In a monorepo, identify the applications, packages, and shared infrastructure before choosing checks. Cite the files that establish the stack and which components are in scope.
 
 Skip dependencies, build output, and generated files unless they are the only available evidence for a relevant check. For a large repo, sample by risk: prioritize externally facing entry points, data writes, shared code, and release paths. Record the inspected components and material omissions. Treat incomplete evidence as a coverage limit.
@@ -59,6 +61,7 @@ Apply the [baseline review](baseline.md) to every repository. Reuse evidence fro
 - Record each finding with severity, affected component or flow, user or operational impact, evidence, proposed fix, and a verification step. Describe the expected result of a regression test or manual check as a recommendation. State separately which checks actually ran.
 - Trace the relevant control flow and read any upstream guard or configuration before making a claim. For a missing control, identify the expected location, search scope, and evidence that the control is required. Move unresolved hypotheses into coverage limits.
 - Merge findings that share the same cause and fix. Keep distinct issues separate even when they occur in one file. Rank by impact and likelihood. Use **Blocker** for a confirmed release-stopping risk, **High** for serious user or operational impact, **Medium** for a material but bounded risk, and **Low** for a minor defect. Exclude style preferences.
+- Give each finding a unique lowercase hyphenated ID based on its component and underlying issue, such as `save-form-retry-disabled`. Preserve the previous ID for the same defect even if its severity, wording, file, or line changes. Keep new issues on separate IDs.
 
 ## Step 3 - Write the report
 
@@ -117,15 +120,31 @@ Copy this section exactly, filling in nothing:
 
 ## Technical findings (for engineers)
 Include specialist scorecards where useful, then one consolidated table sorted
-by severity. Use repository-relative `path:line` references.
+by severity. Use repository-relative `path:line` references to individual files.
+For a pattern found in multiple files, cite representative file paths instead of a glob.
 
-| Severity | Component | Finding and impact | Evidence | Fix | How to verify |
-|---|---|---|---|---|---|
+| ID | Severity | Component | Finding and impact | Evidence | Fix | How to verify |
+|---|---|---|---|---|---|---|
 
-If no issue met the evidence bar, say no findings were confirmed in the reviewed scope.
+If no issue met the evidence bar, write “No findings were confirmed in the reviewed scope.” Omit the consolidated findings table in that case.
 ```
 
+When comparing with a previous report, append a `## Changes since previous review` section. Summarize new and still-open findings by ID. For each prior finding absent from the current findings table, add a row to this table:
+
+| Previous ID | Status | Evidence |
+|---|---|---|
+
+Use `Resolved` only if you rechecked the affected behavior or control and have current evidence that the issue is gone. Cite current source lines or describe the completed check. Use `Not rechecked` with the reason when the issue was outside the sample or the available evidence could not establish resolution. If the previous report predates IDs, explain that the new report establishes a baseline for the comparison command.
+
 Before writing, check that the priorities in the summary match the technical findings, the cited lines support the claims, and the report contains neither source excerpts nor secret values.
+
+After writing, if Node.js and shell execution are available, run the bundled [report validator](scripts/validate-report.mjs) from the reviewed repository:
+
+```sh
+node "${CLAUDE_PLUGIN_ROOT}/skills/handoff/scripts/validate-report.mjs" "." "HANDOFF.md"
+```
+
+For a copied skill, use the script path beside the installed skill. If the report is at an alternate location, pass that path as the last argument. Cite each file and line as inline code, such as `src/main.js:12-14`. Correct any validation errors in the report and rerun the check. If the validator is unavailable, finish the review with the manual check above and state that automated validation was skipped.
 
 Everything above "Next step" is for the owner, in plain language. The technical section may use engineering terms: it is what an engineer needs in order to quote the work.
 
