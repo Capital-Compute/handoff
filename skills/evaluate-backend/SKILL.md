@@ -26,13 +26,18 @@ Audit a backend project and report evidence-backed findings against the rules in
 2. Find the project's own invariants (specs, ADRs, contributor or agent guides) and its
    task-runner targets. Judge against them and against the checklist.
 3. Identify the tenancy model: single tenant, shared schema, schema per tenant, or
-   database per tenant. Sections 6 and 7 depend on it.
+   database per tenant. Use it to determine which identity, authorization, and data
+   isolation checks apply.
 4. Run the gates the project defines: install from the lockfile, compile or type check,
    lint, unit and integration tests. Record commands and results.
-5. Trace three paths end to end, reading every layer:
-   - one authenticated write, from request to storage;
-   - one cross-tenant or cross-scope read attempt;
-   - one async path, from event publish to consumer side effect.
+5. Trace the applicable paths from source, reading each layer and its tests:
+   - Follow a representative write through its handler, validation, service logic,
+     and storage. Inspect what happens when an intermediate operation fails.
+   - For tenant-scoped or otherwise restricted data, trace how the caller's scope
+     reaches the storage query. Include shared middleware and policy definitions in
+     the review before judging the handler.
+   - For async work, follow an event through dispatch, retry handling, and the
+     consumer's side effect. Check what happens when delivery is repeated.
 6. Grep for each section's red flags. Confirm every hit by reading the code.
 7. Score each section and write the report.
 

@@ -27,9 +27,12 @@ Audit a frontend project and report evidence-backed findings against the rules i
 3. Run the cheap gates the project defines: install from the frozen lockfile, type check,
    lint, unit tests, production build. Record the exact commands and results. A runner
    crash with zero failures is "not reproduced", not a pass.
-4. Sample code by risk, not by size. Read in full: the route table, the API client layer,
-   one list page, one form or wizard, one modal, shared component folders, auth/token
-   handling, CSP and header config, and the test setup file.
+4. Sample the highest-impact user flows that exist. Follow a primary route from
+   navigation to data rendering and a write from input through the request and back to
+   the UI. Check what happens on failure, retry, and overlapping requests. Read the
+   shared client or state handling before attributing a defect to a component. For
+   accessibility, trace the rendered semantics or the focus path and state whether it
+   was also verified in a browser.
 5. Grep for the red flags in each checklist section. Confirm every hit by reading the
    code. A grep match alone is not a finding.
 6. When a running instance exists, check visual and network claims in a real browser.

@@ -1,6 +1,7 @@
 {
   "name": "capital-compute",
   "owner": { "name": "Capital Compute", "url": "https://www.capitalcompute.com" },
+  "metadata": { "description": "Engineering audit tools from Capital Compute." },
   "plugins": [
     {
       "name": "capital-compute-handoff",
